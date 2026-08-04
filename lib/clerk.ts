@@ -1,6 +1,13 @@
-import type { User } from "@clerk/nextjs/server";
+export type UserLike = {
+  firstName?: string | null;
+  lastName?: string | null;
+  username?: string | null;
+  emailAddresses?: Array<{ id?: string; emailAddress: string }> | null;
+  primaryEmailAddressId?: string | null;
+  imageUrl?: string | null;
+} | null | undefined;
 
-export function getUserDisplayName(user: User | null | undefined): string {
+export function getUserDisplayName(user: UserLike): string {
   if (!user) return "Creator";
   if (user.firstName && user.lastName) {
     return `${user.firstName} ${user.lastName}`;
@@ -13,7 +20,7 @@ export function getUserDisplayName(user: User | null | undefined): string {
   return "Creator";
 }
 
-export function getUserPrimaryEmail(user: User | null | undefined): string {
+export function getUserPrimaryEmail(user: UserLike): string {
   if (!user || !user.emailAddresses || user.emailAddresses.length === 0) {
     return "";
   }
@@ -23,7 +30,7 @@ export function getUserPrimaryEmail(user: User | null | undefined): string {
   return primary ? primary.emailAddress : user.emailAddresses[0].emailAddress;
 }
 
-export function getUserAvatarUrl(user: User | null | undefined): string {
+export function getUserAvatarUrl(user: UserLike): string {
   if (!user) return "";
   return user.imageUrl || "";
 }
