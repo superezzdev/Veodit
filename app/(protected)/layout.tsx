@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { ProtectedHeader } from "@/components/layout/ProtectedHeader";
+import { syncUser } from "@/lib/auth/sync-user";
 
 export default async function ProtectedLayout({
   children,
@@ -8,6 +9,9 @@ export default async function ProtectedLayout({
 }) {
   // Resource-based server-side protection
   await auth.protect();
+
+  // Automatically sync authenticated user to database (idempotent)
+  await syncUser();
 
   return (
     <div className="min-h-screen flex flex-col bg-[#09090b]">
@@ -18,3 +22,4 @@ export default async function ProtectedLayout({
     </div>
   );
 }
+
