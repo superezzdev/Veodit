@@ -1,0 +1,12 @@
+export { Header } from "./Header";
+export { Hero } from "./Hero";
+export { TrustedBy } from "./TrustedBy";
+export { Features } from "./Features";
+export { HowItWorks } from "./HowItWorks";
+export { Showcase } from "./Showcase";
+export { WhyChooseUs } from "./WhyChooseUs";
+export { Pricing } from "./Pricing";
+export { GitHubRepo } from "./GitHubRepo";
+export { FAQ } from "./FAQ";
+export { CTA } from "./CTA";
+export { Footer } from "./Footer";
