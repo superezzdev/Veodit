@@ -209,7 +209,7 @@ export function Showcase() {
                               key={i}
                               className="flex-1 bg-emerald-500/30 rounded-full"
                               style={{
-                                height: `${20 + Math.sin(i * 0.5) * 40 + Math.random() * 30}%`,
+                                height: `${25 + Math.abs(Math.sin(i * 0.4) * 45 + Math.cos(i * 0.75) * 25)}%`,
                               }}
                             />
                           ))}
