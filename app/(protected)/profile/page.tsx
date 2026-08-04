@@ -1,18 +1,13 @@
 import { UserProfile } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
+import { PageContainer } from "@/components/dashboard/page-container";
 
 export default function ProfilePage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">
-          User Profile & Security
-        </h1>
-        <p className="text-sm text-zinc-400 mt-1">
-          Manage your account credentials, security preferences, and active sessions.
-        </p>
-      </div>
-
+    <PageContainer
+      title="User Profile & Security"
+      description="Manage your account credentials, security preferences, and active sessions."
+    >
       <div className="flex justify-center">
         <UserProfile
           appearance={
@@ -37,6 +32,6 @@ export default function ProfilePage() {
           }
         />
       </div>
-    </div>
+    </PageContainer>
   );
 }
