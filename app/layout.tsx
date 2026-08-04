@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
+import { dark } from "@clerk/themes";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -47,18 +49,40 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={cn(
-        "dark h-full antialiased",
-        inter.variable,
-        geistMono.variable,
-        "font-sans"
-      )}
+    <ClerkProvider
+      appearance={
+        {
+          theme: dark,
+          variables: {
+            colorPrimary: "#8b5cf6",
+            colorBackground: "#09090b",
+            colorForeground: "#f4f4f5",
+            colorMutedForeground: "#a1a1aa",
+            colorInput: "rgba(255, 255, 255, 0.05)",
+            colorInputForeground: "#ffffff",
+            borderRadius: "0.75rem",
+          },
+          elements: {
+            card: "glass border border-white/10 shadow-2xl shadow-violet-500/5 backdrop-blur-xl",
+            navbar: "hidden",
+            footer: "hidden",
+          },
+        } as any
+      }
     >
-      <body className="min-h-full flex flex-col bg-[#09090b]">
-        {children}
-      </body>
-    </html>
+      <html
+        lang="en"
+        className={cn(
+          "dark h-full antialiased",
+          inter.variable,
+          geistMono.variable,
+          "font-sans"
+        )}
+      >
+        <body className="min-h-full flex flex-col bg-[#09090b]">
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
